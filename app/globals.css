@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --surface: #faf9f7;
+  --panel: #ffffff;
+  --edge: #eae5dd;
+  --edge-strong: #d5cec2;
+  --ink: #221d16;
+  --ink-dim: #6b6355;
+  --ink-faint: #9a9182;
+  --accent: #c2410c;
+  --map-land: #ece7de;
+  --map-visited: #fcd9b8;
+  --map-stroke: #faf9f7;
+}
+
+.dark {
+  color-scheme: dark;
+  --surface: #0d0c0a;
+  --panel: #15130f;
+  --edge: #292418;
+  --edge-strong: #3b3425;
+  --ink: #ece8e1;
+  --ink-dim: #a59d8e;
+  --ink-faint: #6f685a;
+  --accent: #fb923c;
+  --map-land: #1d1a14;
+  --map-visited: #4c2c12;
+  --map-stroke: #0d0c0a;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-edge: var(--edge);
+  --color-edge-strong: var(--edge-strong);
+  --color-ink: var(--ink);
+  --color-ink-dim: var(--ink-dim);
+  --color-ink-faint: var(--ink-faint);
+  --color-accent: var(--accent);
+}
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-feature-settings: "tnum" 1;
+}
+
+::selection {
+  background: #fb923c40;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge-strong) transparent;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-card-in {
+  animation: card-in 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pin-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.pin-pulse {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: pin-pulse 1.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-in,
+  .pin-pulse {
+    animation: none;
+  }
+}
