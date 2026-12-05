@@ -1,0 +1,185 @@
+/* Fridge view. Derived from the standalone prototype: these rules and the
+   shelf packer in components/fridge.tsx are one system — magnet sizes live
+   in both, so change them together. All scoped under .fridge. */
+
+.fridge{
+  --acc:#e8623a;
+  --line:rgba(255,255,255,.08);
+  position:relative;
+}
+.fridge .fr-wrap{width:100%;overflow-x:auto;overflow-y:hidden;padding:14px 0 40px;
+  scrollbar-width:thin;scrollbar-color:#30343a transparent}
+.fridge .fr-wrap::-webkit-scrollbar{height:8px}
+.fridge .fr-wrap::-webkit-scrollbar-thumb{background:#30343a;border-radius:4px}
+.fridge .fr-inner{margin:0 auto;position:relative}
+.fridge .fr-stage{position:absolute;top:0;left:0;width:1480px;height:1072px;
+  transform:scale(var(--fit,1));transform-origin:0 0}
+.fridge .fr-floor{position:absolute;left:0;right:0;bottom:0;height:150px;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 0%, rgba(0,0,0,.5) 70%);
+  border-top:1px solid rgba(255,255,255,.05)}
+.fridge .fr-pool{position:absolute;left:92px;right:92px;bottom:8px;height:54px;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.62),rgba(0,0,0,0) 72%);filter:blur(7px)}
+.fridge .unit{position:absolute;left:60px;top:24px;width:1360px;height:1024px;padding:11px;
+  border-radius:16px;display:flex;
+  background:linear-gradient(100deg,#6f767e 0%,#aab2ba 9%,#8d959d 26%,#c3cad1 46%,#878f97 66%,#b2bac2 86%,#6a7179 100%);
+  box-shadow:
+    0 50px 90px -24px rgba(0,0,0,.8),
+    0 10px 24px rgba(0,0,0,.5),
+    inset 0 2px 0 rgba(255,255,255,.55),
+    inset 0 -3px 0 rgba(0,0,0,.4),
+    inset 0 0 0 1px rgba(0,0,0,.45)}
+.fridge .unit::after{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;
+  background:linear-gradient(104deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.3) 41%,rgba(255,255,255,0) 50%)}
+.fridge .doors{position:relative;display:flex;gap:12px;width:100%;height:100%}
+.fridge .door{position:relative;flex:1;border-radius:9px;overflow:hidden;
+  background:
+    linear-gradient(98deg,#b9c0c7 0%,#9aa2aa 16%,#c2c9d0 34%,#98a0a8 55%,#bcc3ca 74%,#8e969e 92%,#aab2ba 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.6),
+    inset 0 -4px 7px rgba(0,0,0,.3),
+    inset 0 0 0 1px rgba(0,0,0,.32),
+    0 3px 10px rgba(0,0,0,.35)}
+.fridge .door::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(91deg,
+    rgba(255,255,255,.085) 0 1px, rgba(0,0,0,.055) 1px 2px, rgba(255,255,255,0) 2px 4px)}
+.fridge .door::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(130% 70% at 18% 0%,rgba(255,255,255,.4),rgba(255,255,255,0) 55%),
+    linear-gradient(180deg,rgba(255,255,255,0) 60%,rgba(0,0,0,.2) 100%)}
+.fridge .seam{position:absolute;left:50%;top:0;bottom:0;width:12px;transform:translateX(-50%);
+  background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.8) 45%,rgba(0,0,0,.8) 55%,rgba(0,0,0,.5));
+  box-shadow:inset 1px 0 0 rgba(255,255,255,.1),inset -1px 0 0 rgba(255,255,255,.1)}
+.fridge .handle{position:absolute;top:112px;height:756px;width:19px;border-radius:10px;z-index:6;
+  background:linear-gradient(90deg,#5e656d,#cdd4db 28%,#e8edf1 42%,#9aa2aa 62%,#4e555c);
+  box-shadow:0 7px 16px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 0 rgba(0,0,0,.4)}
+.fridge .handle::before, .fridge .handle::after{content:"";position:absolute;left:-5px;width:29px;height:17px;border-radius:5px;
+  background:linear-gradient(180deg,#9aa2aa,#5a6169);box-shadow:0 3px 7px rgba(0,0,0,.55)}
+.fridge .handle::before{top:-9px}
+.fridge .handle::after{bottom:-9px}
+.fridge .handle--l{left:629px}
+.fridge .handle--r{left:690px}
+.fridge .vent{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);
+  width:150px;height:5px;border-radius:3px;background:rgba(0,0,0,.35);
+  box-shadow:0 7px 0 -2px rgba(0,0,0,.25)}
+.fridge .fr-name{position:absolute;left:92px;top:64px;display:flex;gap:4px;z-index:5}
+.fridge .fr-name b{display:grid;place-items:center;width:52px;height:60px;border-radius:7px;
+  font-family:'Archivo',sans-serif;font-weight:900;font-size:33px;letter-spacing:-.02em;
+  background:var(--c);color:var(--t);
+  transform:rotate(var(--rot)) translateY(var(--ty));
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.4),inset 0 -5px 0 rgba(0,0,0,.26),
+             0 5px 11px rgba(0,0,0,.45);
+  animation:frSmack .62s cubic-bezier(.2,1.5,.4,1) both;animation-delay:var(--dl)}
+@keyframes frSmack{
+  0%{opacity:0;transform:rotate(var(--rot)) translateY(calc(var(--ty) - 90px)) scale(1.5)}
+  60%{opacity:1;transform:rotate(var(--rot)) translateY(var(--ty)) scale(.92)}
+  100%{opacity:1;transform:rotate(var(--rot)) translateY(var(--ty)) scale(1)}}
+.fridge .fr-sub{position:absolute;left:96px;top:132px;z-index:5;
+  font:600 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.2em;color:rgba(22,26,30,.5);
+  animation:frFade .6s .95s both}
+@keyframes frFade{from{opacity:0}to{opacity:1}}
+.fridge .mag{position:absolute;left:0;top:0;z-index:2;touch-action:none;
+  transform:translate3d(calc(var(--x)*1px - 50%),calc(var(--y)*1px - 50%),0) rotate(calc(var(--r)*1deg)) scale(var(--k,1));
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.42)) drop-shadow(0 1px 1px rgba(0,0,0,.3));
+  transition:filter .18s,transform .18s cubic-bezier(.2,.9,.3,1);
+  will-change:transform;-webkit-user-select:none;user-select:none}
+.fridge .mag>.obj{width:100%;height:100%;position:relative;pointer-events:none}
+.fridge .mag img{pointer-events:none;-webkit-user-drag:none}
+.fridge .mag:hover, .fridge .mag:focus-visible{z-index:9;
+  transform:translate3d(calc(var(--x)*1px - 50%),calc(var(--y)*1px - 50%),0) rotate(calc(var(--r)*1deg)) scale(calc(var(--k,1)*1.07));
+  filter:drop-shadow(0 9px 13px rgba(0,0,0,.52)) drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.fridge .mag:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:4px}
+.fridge .mag.drag{z-index:40;transition:none;cursor:grabbing;
+  transform:translate3d(calc(var(--x)*1px - 50%),calc(var(--y)*1px - 50%),0) rotate(calc(var(--r)*1deg)) scale(calc(var(--k,1)*1.1));
+  filter:drop-shadow(0 20px 26px rgba(0,0,0,.6)) drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.fridge .mag.on{z-index:12}
+.fridge .mag.on::after{content:"";position:absolute;right:-5px;top:-5px;width:11px;height:11px;border-radius:50%;
+  background:var(--acc);box-shadow:0 0 0 2.5px rgba(252,250,246,.95),0 1px 3px rgba(0,0,0,.4);z-index:3}
+.fridge .t-pano{width:252px;height:78px}
+.fridge .pn{display:block;background:#fbfaf6;padding:4px;border-radius:2px;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.fridge .pn img{width:100%;height:100%;object-fit:cover;border-radius:1px}
+.fridge .scr{position:absolute;left:14px;bottom:11px;font-family:'Playfair Display',serif;font-style:italic;
+  font-weight:600;font-size:25px;line-height:1;color:#fff;letter-spacing:.2px;
+  text-shadow:0 1px 4px rgba(0,0,0,.7),0 0 18px rgba(0,0,0,.45)}
+.fridge .scr.long{font-size:18px;bottom:9px}
+.fridge .t-photoL{width:172px;height:122px}
+.fridge .t-photoP{width:122px;height:166px}
+.fridge .ph{display:flex;flex-direction:column;background:#fbfaf6;padding:5px 5px 0;border-radius:2px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.fridge .ph .pw{flex:1;min-height:0;overflow:hidden;border-radius:1px;background:#2a2e34}
+.fridge .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.fridge .cap{height:23px;font:700 9.5px/23px 'JetBrains Mono',monospace;letter-spacing:.1em;
+  color:#3b3b42;text-align:center;white-space:nowrap;overflow:hidden}
+.fridge .cap.long{font-size:7px;letter-spacing:.06em}
+.fridge .t-tile{width:138px;height:110px}
+.fridge .tl{display:flex;flex-direction:column;border-radius:4px;padding:6px;
+  background:linear-gradient(158deg,color-mix(in srgb,var(--rim) 72%,#f0d6c0),var(--rim) 52%,color-mix(in srgb,var(--rim) 78%,#2a0f04));
+  box-shadow:inset 0 1px 0 rgba(255,238,222,.52),inset 0 -2px 3px rgba(0,0,0,.4),
+             inset 0 0 0 1px rgba(0,0,0,.3)}
+.fridge .tl .tw{flex:1;min-height:0;overflow:hidden;border-radius:2px;
+  background:color-mix(in srgb,var(--rim) 46%,#ffe0c6);
+  box-shadow:inset 0 2px 5px rgba(50,16,4,.6),inset 0 -1px 0 rgba(255,222,200,.34)}
+.fridge .tl img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;
+  filter:sepia(1) saturate(.4) contrast(1.08) brightness(1.02);opacity:.82}
+.fridge .eng{display:block;height:17px;font:700 9px/17px 'Archivo',sans-serif;letter-spacing:.14em;
+  text-align:center;color:rgba(42,13,4,.92);text-shadow:0 1px 0 rgba(255,230,212,.55);
+  white-space:nowrap;overflow:hidden}
+.fridge .eng.long{font-size:7.5px;letter-spacing:.08em}
+.fridge .t-button{width:92px;height:92px}
+.fridge .bt{display:block;border-radius:50%;padding:4px;background:linear-gradient(170deg,
+   color-mix(in srgb,var(--rim) 62%,#fff),var(--rim) 55%,color-mix(in srgb,var(--rim) 70%,#000));
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.34),
+             inset 0 0 0 1px rgba(0,0,0,.32)}
+.fridge .bt .bw{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;position:relative;background:#272b31}
+.fridge .bt img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.fridge .bnd{position:absolute;left:0;right:0;bottom:0;height:24px;background:rgba(10,12,16,.78);
+  color:#fff;font:700 8px/24px 'JetBrains Mono',monospace;letter-spacing:.09em;text-align:center;
+  white-space:nowrap;overflow:hidden}
+.fridge .bnd.long{font-size:6px;letter-spacing:.03em}
+.fridge .t-word{height:66px}
+.fridge .wd{display:flex;gap:2px;align-items:center;height:100%}
+.fridge .wd b{width:27px;height:50px;border-radius:5px;background:var(--c);color:var(--t);
+  font:800 21px/50px 'Archivo',sans-serif;text-align:center;transform:rotate(var(--rot));
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -4px 0 rgba(0,0,0,.26),
+             0 2px 3px rgba(0,0,0,.34)}
+.fridge .t-diecut{width:122px;height:122px}
+.fridge .dc{display:block;background:#fcfbf7;border-radius:49% 51% 46% 54% / 53% 47% 53% 47%;padding:7px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
+.fridge .dc .dw{display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden;background:#272b31}
+.fridge .dc img{width:100%;height:100%;object-fit:cover}
+.fridge .rib{position:absolute;left:-4px;right:-4px;bottom:21px;background:var(--rim);color:#fff;
+  font:800 9px/19px 'Archivo',sans-serif;letter-spacing:.1em;text-align:center;border-radius:2px;
+  transform:rotate(-3.5deg);box-shadow:0 2px 4px rgba(0,0,0,.42);white-space:nowrap;overflow:hidden}
+.fridge .rib.long{font-size:7px;letter-spacing:.04em}
+.fridge .t-oval{width:150px;height:106px}
+.fridge .ov{display:block;border-radius:50%;background:#fbfaf6;padding:5px;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.fridge .ov .ow{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#272b31}
+.fridge .ov img{width:100%;height:100%;object-fit:cover}
+.fridge .ban{position:absolute;left:0;right:0;bottom:16px;height:21px;background:var(--rim);color:#fff;
+  font:800 9px/21px 'Archivo',sans-serif;letter-spacing:.11em;text-align:center;
+  box-shadow:0 -1px 0 rgba(0,0,0,.2);white-space:nowrap;overflow:hidden}
+.fridge .ban.long{font-size:7.5px;letter-spacing:.05em}
+.fridge .t-shield{width:108px;height:134px}
+.fridge .sd{display:block;--clip:polygon(0 0,100% 0,100% 57%,50% 100%,0 57%);
+  clip-path:var(--clip);padding:5px;
+  background:linear-gradient(170deg,#f0e2b2,#cfae56 44%,#9c7c2e)}
+.fridge .sd .sw{display:block;width:100%;height:100%;clip-path:var(--clip);overflow:hidden;background:#272b31;position:relative}
+.fridge .sd img{width:100%;height:100%;object-fit:cover}
+.fridge .crs{position:absolute;left:0;right:0;top:0;height:20px;background:rgba(10,12,16,.72);color:#fff;
+  font:700 7.5px/20px 'JetBrains Mono',monospace;letter-spacing:.1em;text-align:center;
+  white-space:nowrap;overflow:hidden}
+.fridge .crs.long{font-size:6.2px;letter-spacing:.03em}
+.fridge .t-frame{width:140px;height:126px}
+.fridge .fr{display:block;padding:7px;border-radius:2px;
+  background:linear-gradient(145deg,
+    color-mix(in srgb,var(--rim) 55%,#d8c08a),var(--rim) 58%,color-mix(in srgb,var(--rim) 70%,#f0dcae));
+  box-shadow:inset 0 1px 0 rgba(255,234,186,.5),inset 0 -2px 3px rgba(0,0,0,.52),
+             inset 0 0 0 1px rgba(0,0,0,.4)}
+.fridge .mat{display:flex;flex-direction:column;width:100%;height:100%;background:#efe9db;padding:5px 5px 0;
+  box-shadow:inset 0 1px 4px rgba(0,0,0,.36)}
+.fridge .fw{flex:1;min-height:0;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.32);background:#272b31}
+.fridge .fw img{width:100%;height:100%;object-fit:cover}
+.fridge .plq{height:19px;font:700 7.5px/19px 'JetBrains Mono',monospace;letter-spacing:.12em;
+  text-align:center;color:#4a4034;white-space:nowrap;overflow:hidden}
+.fridge .plq.long{font-size:6.2px;letter-spacing:.05em}
