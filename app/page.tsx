@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { MapTrifold, Shuffle, SquaresFour } from "@phosphor-icons/react";
+import { MapTrifold, Shuffle, SquaresFour, Wind } from "@phosphor-icons/react";
 import { CityCard } from "@/components/city-card";
+import { Fridge } from "@/components/fridge";
 import { StatsStrip } from "@/components/stats-strip";
 import { WorldMap } from "@/components/world-map";
 import {
@@ -15,10 +16,10 @@ import {
   type City,
 } from "@/lib/cities";
 
-type View = "map" | "list";
+type View = "fridge" | "map" | "list";
 
 export default function HomePage() {
-  const [view, setView] = useState<View>("map");
+  const [view, setView] = useState<View>("fridge");
   const [selected, setSelected] = useState<City | null>(null);
   const [highlight, setHighlight] = useState<string | null>(null);
   const [country, setCountry] = useState<string>("all");
@@ -54,8 +55,8 @@ export default function HomePage() {
             Every magnet on the fridge
           </h1>
           <p className="mt-1 max-w-md text-sm leading-relaxed text-ink-dim">
-            One pin per city, one magnet per pin, and the restaurant you should
-            eat at in each one.
+            One magnet per city, stuck to the fridge. Drag them around, then
+            tap one for the restaurant you should eat at.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -67,6 +68,13 @@ export default function HomePage() {
             Pick my dinner
           </button>
           <div className="flex overflow-hidden rounded-xl border border-edge">
+            <ViewButton
+              active={view === "fridge"}
+              onClick={() => setView("fridge")}
+              label="Fridge"
+            >
+              <Wind size={15} weight="bold" />
+            </ViewButton>
             <ViewButton
               active={view === "map"}
               onClick={() => setView("map")}
@@ -87,7 +95,11 @@ export default function HomePage() {
 
       <StatsStrip />
 
-      {view === "map" ? (
+      {view === "fridge" ? (
+        <div className="relative left-1/2 w-screen max-w-[1640px] -translate-x-1/2 px-4 md:px-6">
+          <Fridge onSelect={openCity} />
+        </div>
+      ) : view === "map" ? (
         <>
           <WorldMap
             cities={CITIES}
