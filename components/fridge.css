@@ -8,17 +8,16 @@
   position:relative;
 }
 .fridge .fr-wrap{width:100%;overflow-x:auto;overflow-y:hidden;padding:14px 0 40px;
-  scrollbar-width:thin;scrollbar-color:#30343a transparent}
+  scrollbar-width:thin;scrollbar-color:var(--edge-strong) transparent}
 .fridge .fr-wrap::-webkit-scrollbar{height:8px}
-.fridge .fr-wrap::-webkit-scrollbar-thumb{background:#30343a;border-radius:4px}
+.fridge .fr-wrap::-webkit-scrollbar-thumb{background:var(--edge-strong);border-radius:4px}
 .fridge .fr-inner{margin:0 auto;position:relative}
 .fridge .fr-stage{position:absolute;top:0;left:0;width:1480px;height:1072px;
   transform:scale(var(--fit,1));transform-origin:0 0}
 .fridge .fr-floor{position:absolute;left:0;right:0;bottom:0;height:150px;
-  background:linear-gradient(180deg,rgba(0,0,0,0) 0%, rgba(0,0,0,.5) 70%);
-  border-top:1px solid rgba(255,255,255,.05)}
+  background:linear-gradient(180deg,rgba(0,0,0,0) 0%, var(--fr-shade,rgba(0,0,0,.5)) 72%)}
 .fridge .fr-pool{position:absolute;left:92px;right:92px;bottom:8px;height:54px;border-radius:50%;
-  background:radial-gradient(ellipse at center,rgba(0,0,0,.62),rgba(0,0,0,0) 72%);filter:blur(7px)}
+  background:radial-gradient(ellipse at center,var(--fr-pool,rgba(0,0,0,.62)),rgba(0,0,0,0) 72%);filter:blur(7px)}
 .fridge .unit{position:absolute;left:60px;top:24px;width:1360px;height:1024px;padding:11px;
   border-radius:16px;display:flex;
   background:linear-gradient(100deg,#6f767e 0%,#aab2ba 9%,#8d959d 26%,#c3cad1 46%,#878f97 66%,#b2bac2 86%,#6a7179 100%);

@@ -526,27 +526,27 @@ export function Fridge({ onSelect }: { onSelect: (c: City) => void }) {
 
   return (
     <div className="fridge">
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs text-ink-faint">
+      <div className="mb-1 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 px-1">
+        <p className="text-[12px] leading-relaxed text-ink-dim">
           Drag the magnets anywhere. Tap one for the restaurants.{" "}
-          <span className="hidden sm:inline">
-            Tab to move between them, Enter to open, arrow keys to nudge.
+          <span className="hidden text-ink-faint sm:inline">
+            Tab between them, Enter to open, arrows to nudge.
           </span>
         </p>
-        <div className="flex items-center gap-2">
-          <span className="font-mono text-[11px] text-ink-faint">
+        <div className="flex items-center gap-5">
+          <span className="fig text-[11px] text-ink-faint">
             {seenCount}/{CITIES.length} opened
           </span>
           <button
             onClick={shuffle}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-edge px-2.5 py-1.5 text-[11px] font-medium text-ink-dim transition-colors hover:border-accent/50 hover:text-accent active:scale-[0.96]"
+            className="inline-flex items-center gap-1.5 border-b border-transparent pb-0.5 text-[12px] font-medium text-ink-dim transition-colors hover:border-accent hover:text-accent"
           >
             <ArrowsClockwise size={13} weight="bold" />
             Shuffle
           </button>
           <button
             onClick={tidy}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-edge px-2.5 py-1.5 text-[11px] font-medium text-ink-dim transition-colors hover:border-accent/50 hover:text-accent active:scale-[0.96]"
+            className="inline-flex items-center gap-1.5 border-b border-transparent pb-0.5 text-[12px] font-medium text-ink-dim transition-colors hover:border-accent hover:text-accent"
           >
             <Broom size={13} weight="bold" />
             Tidy up
